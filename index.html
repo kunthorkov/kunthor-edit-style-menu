@@ -140,6 +140,7 @@ label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:#C7D3
 input,select{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--navy);color:var(--text)}
 input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(253,182,4,.15)}
 .form-note{font-size:13px;color:var(--muted);margin-top:12px}
+.buy-btn{width:100%;margin-top:20px}
 .ok{display:none;margin-top:14px;padding:14px;border-radius:12px;background:rgba(46,160,90,.15);border:1px solid rgba(46,160,90,.4);color:#9CF0B8;font-size:14px}
 
 /* FAQ */
@@ -172,6 +173,7 @@ footer a{color:var(--gold-2)}
   .stat{flex:1 1 42%;min-width:0}
   .styles{grid-template-columns:1fr}
   .price-card,.form-card{padding:24px 20px}
+  .buy-btn{min-height:52px}
   .phone-wrap{min-height:400px}
   .chip{font-size:12px;padding:8px 10px}
 }
@@ -270,9 +272,9 @@ footer a{color:var(--gold-2)}
       <li>Setup information sent to your Gmail</li>
       <li>Future styles at launch</li>
     </ul>
-    <div class="pay-box km">ការបង់ប្រាក់: you will be taken to CutLuy to pay securely.</div>
+    <a class="btn buy-btn" href="#order-form">Buy now</a>
   </div>
-  <div class="form-card reveal">
+  <div class="form-card reveal" id="order-form">
     <h3>Order form</h3>
     <p class="sec-sub" style="margin:4px 0 0">We send the files to your Gmail after payment.</p>
     <form id="orderForm">
