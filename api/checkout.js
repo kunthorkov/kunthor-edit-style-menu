@@ -9,10 +9,10 @@ module.exports = async (req, res) => {
   const body = req.body || {};
   const name = String(body.name || '').trim().slice(0, 60);
   const email = String(body.email || '').trim().slice(0, 100);
-  const plan = String(body.plan || '');
   if (!name || !email) return res.status(400).json({ error: 'name and email are required' });
 
-  const amount = plan.includes('9.99') ? 9.99 : 4.99;
+  // Price is fixed on the server so buyers cannot change it. Set PRICE_USD in Vercel to change it.
+  const amount = Number(process.env.PRICE_USD) || 4.99;
   const reference = 'KTE' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
   try {
@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
         'Content-Type': 'application/json',
         'Idempotency-Key': reference,
       },
-      body: JSON.stringify({ amount, reference_id: reference, metadata: { name, email, plan } }),
+      body: JSON.stringify({ amount, reference_id: reference, metadata: { name, email } }),
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.checkout_url) return res.status(502).json({ error: 'could not create payment' });

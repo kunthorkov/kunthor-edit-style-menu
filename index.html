@@ -11,11 +11,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Kantumruy Pro";src:url(fonts/kantumruy-pro-khmer-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+1780-17FF,U+19E0-19FF,U+200C-200D,U+25CC}
+@font-face{font-family:"Kantumruy Pro";src:url(fonts/kantumruy-pro-khmer-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+1780-17FF,U+19E0-19FF,U+200C-200D,U+25CC}
 :root{--navy:#081629;--navy-2:#0F2445;--blue:#1D4872;--gold:#FDB604;--gold-2:#FFD35C;--text:#EAF0FA;--muted:#9FB0CA;--card:#0E2140;--line:#22395E}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"Inter","Noto Sans Khmer",system-ui,sans-serif;color:var(--text);background:var(--navy);line-height:1.6;overflow-x:hidden}
-.km{font-family:"Noto Sans Khmer","Inter",sans-serif}
+body{font-family:"Inter","Kantumruy Pro","Noto Sans Khmer",system-ui,sans-serif;color:var(--text);background:var(--navy);line-height:1.6;overflow-x:clip}
+.km{font-family:"Kantumruy Pro","Noto Sans Khmer","Inter",sans-serif}
 h1,h2,h3{font-family:"Space Grotesk","Inter",sans-serif;letter-spacing:-.4px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 a{color:inherit}
@@ -43,7 +45,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px
 .tag i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:ping 1.8s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(253,182,4,.7)}100%{box-shadow:0 0 0 12px rgba(253,182,4,0)}}
 h1{font-size:clamp(34px,6vw,68px);line-height:1.04;font-weight:700;animation:fadeUp .8s .2s both}
-.grad{background:linear-gradient(90deg,var(--gold),var(--gold-2),#fff,var(--gold));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.grad{background:linear-gradient(90deg,var(--gold),var(--gold-2),#FFE9A8,var(--gold-2),var(--gold));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @keyframes shine{from{background-position:0 0}to{background-position:300% 0}}
 .lead{margin-top:18px;font-size:clamp(16px,2vw,18px);max-width:560px;color:var(--muted);animation:fadeUp .8s .35s both}
 .km-sub{margin-top:10px;color:#7F92B0;font-size:16px;animation:fadeUp .8s .45s both}
@@ -66,10 +68,11 @@ h1{font-size:clamp(34px,6vw,68px);line-height:1.04;font-weight:700;animation:fad
 @keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(1deg)}}
 .chip{position:absolute;background:rgba(14,33,64,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.35);white-space:nowrap;z-index:4}
 .chip span{color:var(--gold)}
-.chip.a{top:12%;left:-2%;animation:float 5s ease-in-out infinite}
+.chip.a{top:8%;left:-6%;animation:float 5s ease-in-out infinite}
 .chip.b{bottom:14%;right:-2%;animation:float 5.5s ease-in-out -2s infinite}
 .chip.c{top:52%;right:-4%;animation:float 6.2s ease-in-out -3s infinite}
-@media(max-width:480px){.chip.c{display:none}.chip.a{left:0}.chip.b{right:0}}
+.chips-m{display:contents}
+@media(max-width:600px){.phone-wrap{flex-direction:column;min-height:0}.phone-wrap .chip{position:static;animation:none;transform:none}.chips-m{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}}
 .frame-label{text-align:center;margin-top:10px;color:var(--muted);font-size:13px}
 
 /* MARQUEE */
@@ -134,14 +137,16 @@ h2{font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.1}
 .checklist li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
 .checklist li::before{content:"\2713  ";color:var(--gold);font-weight:700}
 .pay-box{margin-top:20px;background:rgba(8,22,41,.6);border:1px dashed rgba(253,182,4,.45);border-radius:14px;padding:14px;font-size:14px;color:var(--muted)}
-.form-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.form-card{scroll-margin-top:84px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
 .form-card h3{font-size:24px;margin-bottom:4px}
 label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:#C7D3E6}
 input,select{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--navy);color:var(--text)}
 input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(253,182,4,.15)}
+.total{margin-top:16px;color:var(--muted);font-size:15px}.total b{color:var(--gold-2);font-size:20px}
 .form-note{font-size:13px;color:var(--muted);margin-top:12px}
 .buy-btn{width:100%;margin-top:20px}
-.ok{display:none;margin-top:14px;padding:14px;border-radius:12px;background:rgba(46,160,90,.15);border:1px solid rgba(46,160,90,.4);color:#9CF0B8;font-size:14px}
+.ok.bad{background:rgba(229,72,77,.12);border-color:rgba(229,72,77,.45);color:#FFB3B5}
+.ok{display:none;margin-bottom:22px;padding:14px;border-radius:12px;background:rgba(46,160,90,.15);border:1px solid rgba(46,160,90,.4);color:#9CF0B8;font-size:14px}
 
 /* FAQ */
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px;max-width:800px;transition:border-color .3s}
@@ -170,7 +175,9 @@ footer a{color:var(--gold-2)}
   .hero-logo{width:64px;height:64px;border-radius:16px;margin-bottom:16px}
   .cta-row{flex-direction:column;align-items:stretch}
   .btn,.btn-ghost{width:100%}
-  .stat{flex:1 1 42%;min-width:0}
+  .counter{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .stat{min-width:0;padding:14px 12px}
+  .stat b{font-size:28px}
   .styles{grid-template-columns:1fr}
   .price-card,.form-card{padding:24px 20px}
   .buy-btn{min-height:52px}
@@ -206,12 +213,14 @@ footer a{color:var(--gold-2)}
   </div>
   <div>
     <div class="phone-wrap">
-      <div class="phone"><div class="screen"><video src="img/mockup.mp4" autoplay muted loop playsinline preload="auto" aria-label="Premium style reference reel"></video></div></div>
-      <div class="chip a">Captions <span>KH + EN</span></div>
+      <div class="phone"><div class="screen"><video src="img/mockup.mp4" autoplay muted loop playsinline preload="auto" aria-label="Sample reel edited with the Style Menu"></video></div></div>
+      <div class="chips-m">
+      <div class="chip a">Khmer <span>captions</span></div>
       <div class="chip b">Vertical <span>1080x1920</span></div>
       <div class="chip c">Ready in <span>minutes</span></div>
+      </div>
     </div>
-    <p class="frame-label">Live preview of the Premium look</p>
+    <p class="frame-label">Real edit made with the Style Menu</p>
   </div>
 </div></header>
 
@@ -255,13 +264,13 @@ footer a{color:var(--gold-2)}
 <section style="padding-top:20px"><div class="wrap">
   <div class="reveal"><div class="eyebrow">Process</div><h2>How to order</h2><p class="sec-sub">Three steps from order to finished files.</p></div>
   <div class="steps">
-    <div class="step"><div class="n">01</div><h3>Fill in the form</h3><p>Enter your name, your Gmail address and the price you choose.</p></div>
+    <div class="step"><div class="n">01</div><h3>Press Buy now</h3><p>Enter your name and Gmail address in the order form.</p></div>
     <div class="step"><div class="n">02</div><h3>Pay on CutLuy</h3><p>You are taken to a secure payment page to pay by QR.</p></div>
     <div class="step"><div class="n">03</div><h3>Get files by Gmail</h3><p>After payment is confirmed, the Premium files and setup information go to your Gmail.</p></div>
   </div>
 </div></section>
 
-<section id="order" class="order"><div class="wrap grid2">
+<section id="order" class="order"><div class="wrap"><div class="ok" id="payMsg" role="status"></div></div><div class="wrap grid2">
   <div class="price-card reveal">
     <span class="badge">EARLY BIRD</span>
     <div class="price">$4.99 <small>$9.99</small></div>
@@ -270,7 +279,7 @@ footer a{color:var(--gold-2)}
       <li>Premium look, ready to use</li>
       <li>Khmer and English caption support</li>
       <li>Setup information sent to your Gmail</li>
-      <li>Future styles at launch</li>
+      <li>Vertical 1080x1920 for TikTok and Reels</li>
     </ul>
     <button class="btn buy-btn" type="button" id="buyBtn">Buy now</button>
   </div>
@@ -282,12 +291,10 @@ footer a{color:var(--gold-2)}
       <input id="name" name="name" type="text" autocomplete="name" required>
       <label for="gmail">Gmail address</label>
       <input id="gmail" name="gmail" type="email" autocomplete="email" inputmode="email" required placeholder="you@gmail.com">
-      <label for="plan">Price</label>
-      <select id="plan" name="plan"><option>$4.99 early bird</option><option>$9.99 regular</option></select>
+      <p class="total">Total: <b>$4.99</b></p>
       <button class="btn" type="submit" id="payBtn" style="margin-top:20px;width:100%">Continue to payment</button>
     </form>
-    <p class="ok" id="thanks">Payment received. The files will be sent to your Gmail after we confirm the payment.</p>
-    <p class="form-note">Orders are reviewed manually before the files are sent.</p>
+        <p class="form-note">Orders are reviewed manually before the files are sent.</p>
   </div>
 </div></section>
 
@@ -315,7 +322,7 @@ footer a{color:var(--gold-2)}
 <script>
 // Reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
-document.querySelectorAll('.reveal,.card,.step').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el);});
+document.querySelectorAll('.reveal,.card,.step').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';el.addEventListener('transitionend',()=>{el.style.transitionDelay='0ms'},{once:true});io.observe(el);});
 document.querySelectorAll('.pills span').forEach((el,i)=>{el.style.transitionDelay=i*40+'ms';io.observe(el);});
 
 // Count-up numbers
@@ -332,13 +339,19 @@ document.getElementById('buyBtn').addEventListener('click',()=>{const fc=documen
 
 // Order form -> CutLuy checkout
 const f=document.getElementById('orderForm');
-if(new URLSearchParams(location.search).get('payment_id')){document.getElementById('thanks').style.display='block';}
+const q=new URLSearchParams(location.search),st=(q.get('status')||'').toLowerCase();
+if(q.get('payment_id')){
+  const m=document.getElementById('payMsg');
+  if(st==='completed'||st==='success'||st==='paid'){m.textContent='Thank you! Your payment went through. We will send the files to your Gmail after we confirm it.';}
+  else{m.textContent='Your payment was not completed. Please press Buy now to try again.';m.classList.add('bad');}
+  m.style.display='block';setTimeout(()=>document.getElementById('order').scrollIntoView({behavior:'smooth'}),300);
+}
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const btn=document.getElementById('payBtn'); btn.disabled=true;
   const data=Object.fromEntries(new FormData(f));
   try{
-    const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.name,email:data.gmail,plan:data.plan})});
+    const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.name,email:data.gmail})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.checkout_url){alert(j.error||'Payment could not start. Please try again.');btn.disabled=false;return;}
     window.location.href=j.checkout_url;
