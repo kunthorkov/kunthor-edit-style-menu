@@ -26,9 +26,11 @@ module.exports = async (req, res) => {
       body: JSON.stringify({ amount, reference_id: reference, metadata: { name, email } }),
     });
     const j = await r.json().catch(() => ({}));
+    console.log('[checkout] cutluy response', r.status, { id: j.id, status: j.status, hasCheckoutUrl: !!j.checkout_url, error: j.error || j.message });
     if (!r.ok || !j.checkout_url) return res.status(502).json({ error: 'could not create payment' });
     return res.status(200).json({ checkout_url: j.checkout_url, id: j.id });
   } catch (e) {
+    console.log('[checkout] error', e.message);
     return res.status(502).json({ error: 'could not reach the payment provider' });
   }
 };

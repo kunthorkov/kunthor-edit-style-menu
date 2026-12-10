@@ -34,11 +34,14 @@ module.exports = async (req, res) => {
   if (!secret) return res.status(500).end();
 
   const raw = await readRaw(req);
-  if (!verify(req.headers['x-cutluy-signature'], raw, secret)) return res.status(401).end();
+  console.log('[webhook] received', { event: req.headers['x-cutluy-event'] || null, hasSignature: !!req.headers['x-cutluy-signature'], bytes: raw.length });
+  if (!verify(req.headers['x-cutluy-signature'], raw, secret)) { console.log('[webhook] signature check FAILED', { sigFormat: String(req.headers['x-cutluy-signature'] || '').replace(/=[^,]+/g, '=…') }); return res.status(401).end(); }
+  console.log('[webhook] signature ok');
 
   let evt = {};
   try { evt = JSON.parse(raw); } catch (e) { return res.status(400).end(); }
   const type = req.headers['x-cutluy-event'] || evt.type || evt.event;
+  console.log('[webhook] event type', type, 'top-level keys', Object.keys(evt));
   if (type !== 'payment.completed') return res.status(200).json({ ignored: true });
 
   let p = (evt.data && (evt.data.object || evt.data.payment || evt.data)) || evt.payment || evt;
@@ -69,6 +72,7 @@ module.exports = async (req, res) => {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: true }),
   });
-  if (!t.ok) return res.status(502).end(); // non-2xx so CutLuy retries
+  if (!t.ok) { console.log('[webhook] telegram failed', t.status, await t.text()); return res.status(502).end(); }
+  console.log('[webhook] telegram sent');
   return res.status(200).json({ ok: true });
 };
