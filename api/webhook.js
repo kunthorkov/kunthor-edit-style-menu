@@ -74,7 +74,12 @@ module.exports = async (req, res) => {
 
   // 1. Email the buyer the Telegram group link (Gmail SMTP with an App Password).
   let emailNote = 'Email: not set up';
-  const gUser = process.env.GMAIL_USER, gPass = process.env.GMAIL_APP_PASSWORD, group = process.env.TELEGRAM_GROUP_LINK;
+  const gUser = process.env.GMAIL_USER, gPass = process.env.GMAIL_APP_PASSWORD;
+  // Clean the group link: remove spaces/quotes and make sure it starts with https:// so Gmail makes it clickable.
+  let group = String(process.env.TELEGRAM_GROUP_LINK || '').trim().replace(/^["'<]+|["'>]+$/g, '').replace(/\s+/g, '');
+  if (group && !/^https?:\/\//i.test(group)) group = 'https://' + group.replace(/^\/+/, '');
+  group = group.replace(/^http:\/\//i, 'https://');
+  console.log('[webhook] group link format', { startsWithHttps: group.startsWith('https://'), host: (group.match(/^https:\/\/([^/]+)/) || [])[1] || null });
   if (gUser && gPass && group && meta.email) {
     try {
       const mail = nodemailer.createTransport({ service: 'gmail', auth: { user: gUser, pass: String(gPass).replace(/\s+/g, '') } });
