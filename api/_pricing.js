@@ -6,9 +6,15 @@ const EARLY_LIMIT = 50, EARLY_PRICE = 4.99, REGULAR_PRICE = 9.99;
 async function countWebsiteSales() {
   const key = process.env.CUTLUY_API_KEY || process.env.PAYWAY_API_KEY;
   if (!key) return 0;
-  const r = await fetch('https://cutluy.com/v1/payments?status=completed&limit=100', { headers: { Authorization: 'Bearer ' + key } });
-  if (!r.ok) throw new Error('cutluy list ' + r.status);
-  const j = await r.json();
+  // Try a few query forms; CutLuy rejected limit=100 with 400. Filter by status here.
+  const tries = ['?status=completed&limit=50', '?status=completed', '?limit=50', ''];
+  let j = null, lastErr = '';
+  for (const q of tries) {
+    const r = await fetch('https://cutluy.com/v1/payments' + q, { headers: { Authorization: 'Bearer ' + key } });
+    if (r.ok) { j = await r.json(); console.log('[pricing] list ok with', q || '(no params)'); break; }
+    lastErr = r.status + ' ' + (await r.text()).slice(0, 200);
+  }
+  if (!j) throw new Error('cutluy list ' + lastErr);
   const list = Array.isArray(j) ? j : (j.data || j.payments || j.items || []);
   return list.filter((p) => String(p.status || 'completed').toLowerCase() === 'completed' && Number(p.amount) >= 1).length;
 }
