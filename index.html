@@ -3,166 +3,286 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kunthor Edit Style Menu</title>
-<meta name="description" content="Ready-made vertical video edit styles for Reels and ads, with Khmer and English captions. Premium look available now.">
+<title>Kunthor Edit Style Menu by Khmer Depot Ads</title>
+<meta name="description" content="123 vertical video edit styles for Reels and ads, with Khmer and English captions. Premium look available now.">
+<meta name="theme-color" content="#081629">
+<link rel="icon" href="img/logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#081629;--navy-2:#0F2445;--gold:#E0AE3A;--gold-2:#F7D57E;--text:#EAF0FA;--muted:#9FB0CA;--card:#0E2140;--line:#22395E}
+:root{--navy:#081629;--navy-2:#0F2445;--blue:#1D4872;--gold:#FDB604;--gold-2:#FFD35C;--text:#EAF0FA;--muted:#9FB0CA;--card:#0E2140;--line:#22395E}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:"Inter","Noto Sans Khmer",system-ui,sans-serif;color:var(--text);background:var(--navy);line-height:1.6;overflow-x:hidden}
 .km{font-family:"Noto Sans Khmer","Inter",sans-serif}
-h1,h2,h3{font-family:"Space Grotesk","Inter",sans-serif;letter-spacing:-.5px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Space Grotesk","Inter",sans-serif;letter-spacing:-.4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
 a{color:inherit}
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,22,41,.7);border-bottom:1px solid rgba(255,255,255,.06)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px}
-.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px}
-.logo b{color:var(--gold)}
-.pill{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#081629;padding:10px 20px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
-.hero{position:relative;padding:90px 0 110px;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 40% at 75% 25%,rgba(224,174,58,.22),transparent 70%),radial-gradient(45% 45% at 15% 80%,rgba(60,120,220,.25),transparent 70%);z-index:-2}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:60px 0 80px}}
-.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(224,174,58,.5);background:rgba(224,174,58,.08);color:var(--gold-2);padding:7px 14px;border-radius:999px;font-size:13px;margin-bottom:24px}
-h1{font-size:clamp(40px,6vw,72px);line-height:1.02;font-weight:700}
-.grad{background:linear-gradient(90deg,var(--gold),var(--gold-2),#fff,var(--gold));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{margin-top:22px;font-size:18px;max-width:560px;color:var(--muted)}
-.km-sub{margin-top:12px;color:#7F92B0;font-size:16px}
-.cta-row{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#081629;padding:15px 28px;border-radius:14px;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 12px 30px rgba(224,174,58,.3);border:0;cursor:pointer}
-.btn-ghost{display:inline-block;border:1px solid rgba(255,255,255,.18);color:var(--text);padding:14px 24px;border-radius:14px;text-decoration:none;font-weight:600}
-.frame{position:relative;max-width:300px;margin:0 auto;border-radius:30px;overflow:hidden;border:6px solid #0A1A33;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.frame img,.frame video{display:block;width:100%;height:auto}
-.frame .cap{position:absolute;left:12px;right:12px;bottom:18px;background:rgba(8,22,41,.8);border-radius:10px;padding:8px 12px;font-weight:700;color:var(--gold-2);font-size:14px}
-.frame-label{text-align:center;margin-top:14px;color:var(--muted);font-size:14px}
-section{padding:96px 0;position:relative}
-.eyebrow{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
-h2{font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1.1}
-.sec-sub{color:var(--muted);max-width:620px;margin-top:12px;margin-bottom:44px}
-.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;overflow:hidden;--c:var(--gold)}
-.card.live{border-color:var(--c)}
-.card .num{font-family:"Space Grotesk",sans-serif;font-size:12px;color:var(--c);font-weight:700;letter-spacing:1.5px}
-.card h3{font-size:20px;margin:6px 0 8px;font-weight:700}
+img{max-width:100%;display:block}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(8,22,41,.78);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand img{width:40px;height:40px;border-radius:10px;flex:0 0 auto}
+.brand span{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{color:var(--gold)}
+.pill{display:inline-flex;align-items:center;min-height:44px;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#081629;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 8px 24px rgba(253,182,4,.25);transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}
+
+/* HERO */
+.hero{position:relative;padding:56px 0 84px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 40% at 75% 25%,rgba(253,182,4,.2),transparent 70%),radial-gradient(45% 45% at 15% 80%,rgba(29,72,114,.7),transparent 70%);z-index:-2;animation:drift 14s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);z-index:-1}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-3%,4%) scale(1.08)}}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero{padding:36px 0 64px}}
+.hero-logo{width:84px;height:84px;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.4);margin-bottom:22px;animation:popIn .9s cubic-bezier(.2,.9,.3,1.3) both}
+.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(253,182,4,.5);background:rgba(253,182,4,.08);color:var(--gold-2);padding:7px 14px;border-radius:999px;font-size:13px;margin-bottom:20px;animation:fadeUp .7s .1s both}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(253,182,4,.7)}100%{box-shadow:0 0 0 12px rgba(253,182,4,0)}}
+h1{font-size:clamp(34px,6vw,68px);line-height:1.04;font-weight:700;animation:fadeUp .8s .2s both}
+.grad{background:linear-gradient(90deg,var(--gold),var(--gold-2),#fff,var(--gold));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{from{background-position:0 0}to{background-position:300% 0}}
+.lead{margin-top:18px;font-size:clamp(16px,2vw,18px);max-width:560px;color:var(--muted);animation:fadeUp .8s .35s both}
+.km-sub{margin-top:10px;color:#7F92B0;font-size:16px;animation:fadeUp .8s .45s both}
+.cta-row{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;animation:fadeUp .8s .55s both}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#081629;padding:14px 26px;border-radius:14px;text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 12px 30px rgba(253,182,4,.3);border:0;cursor:pointer;transition:transform .2s,box-shadow .2s;animation:glow 2.8s ease-in-out infinite}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(253,182,4,.4)}
+.btn:disabled{opacity:.6;cursor:wait;animation:none}
+@keyframes glow{0%,100%{box-shadow:0 12px 30px rgba(253,182,4,.3)}50%{box-shadow:0 12px 44px rgba(253,182,4,.55)}}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:50px;border:1px solid rgba(255,255,255,.18);color:var(--text);padding:14px 22px;border-radius:14px;text-decoration:none;font-weight:600;background:rgba(255,255,255,.03);transition:background .2s}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+
+/* PHONE */
+.phone-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:440px;animation:fadeUp 1s .4s both}
+.phone{position:relative;width:min(270px,78vw);aspect-ratio:9/19.5;border-radius:38px;background:#0A1A33;padding:9px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(255,255,255,.1);animation:float 6s ease-in-out infinite}
+.phone::before{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:14px;background:#000;z-index:3}
+.screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#000}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.chip{position:absolute;background:rgba(14,33,64,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.35);white-space:nowrap;z-index:4}
+.chip span{color:var(--gold)}
+.chip.a{top:12%;left:-2%;animation:float 5s ease-in-out infinite}
+.chip.b{bottom:14%;right:-2%;animation:float 5.5s ease-in-out -2s infinite}
+.chip.c{top:52%;right:-4%;animation:float 6.2s ease-in-out -3s infinite}
+@media(max-width:480px){.chip.c{display:none}.chip.a{left:0}.chip.b{right:0}}
+.frame-label{text-align:center;margin-top:10px;color:var(--muted);font-size:13px}
+
+/* MARQUEE */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--navy-2);overflow:hidden;white-space:nowrap;padding:16px 0}
+.track{display:inline-flex;gap:36px;animation:scroll 34s linear infinite;font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:500;color:var(--muted)}
+.track span::after{content:"\2726";margin-left:36px;color:var(--gold)}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:84px 0;position:relative}
+.eyebrow{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.1}
+.sec-sub{color:var(--muted);max-width:620px;margin-top:12px;margin-bottom:36px;font-size:clamp(15px,2vw,17px)}
+
+/* CATEGORY CARDS */
+.counter{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;min-width:140px}
+.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:34px;color:var(--gold);line-height:1}
+.stat small{color:var(--muted);font-size:13px}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s;--c:var(--gold);opacity:0;transform:translateY(24px)}
+.card.in{opacity:1;transform:none}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,var(--c),transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.card:hover::before{opacity:.18}
+.card .num{font-family:"Space Grotesk",sans-serif;font-size:12px;color:var(--c);font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+.card h3{font-size:20px;margin:8px 0 6px;font-weight:700}
 .card p{font-size:14.5px;color:var(--muted)}
-.badge-soon{display:inline-block;margin-top:14px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-.badge-live{display:inline-block;margin-top:14px;font-size:12px;color:#081629;background:var(--gold);border-radius:999px;padding:4px 10px;font-weight:700}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card .ex{margin-top:12px;font-size:13px;color:#C9D6EA}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.07);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--c);border-radius:6px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.card.in .bar i{width:var(--w)}
+
+/* LOOKS */
+.looks{margin-top:52px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills span{display:inline-flex;align-items:center;min-height:40px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:0 16px;font-size:14px;color:#D5DEEE;transition:all .25s;opacity:0;transform:scale(.9)}
+.pills span.in{opacity:1;transform:none}
+.pills span:hover{border-color:var(--gold);color:var(--gold-2);transform:translateY(-2px)}
+.pills span.live{background:var(--gold);color:#081629;border-color:var(--gold);font-weight:700}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
 @media(max-width:800px){.steps{grid-template-columns:1fr}}
-.step{background:linear-gradient(180deg,var(--card),var(--navy-2));border:1px solid var(--line);border-radius:22px;padding:30px}
-.step .n{font-family:"Space Grotesk",sans-serif;font-size:56px;font-weight:700;line-height:1;background:linear-gradient(180deg,var(--gold),transparent);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
-.step h3{font-size:21px;margin-bottom:8px}
+.step{background:linear-gradient(180deg,var(--card),var(--navy-2));border:1px solid var(--line);border-radius:22px;padding:26px;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.step.in{opacity:1;transform:none}
+.step .n{font-family:"Space Grotesk",sans-serif;font-size:52px;font-weight:700;line-height:1;background:linear-gradient(180deg,var(--gold),transparent);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+.step h3{font-size:20px;margin-bottom:8px}
 .step p{font-size:15px;color:var(--muted)}
-.order{background:radial-gradient(60% 60% at 80% 10%,rgba(224,174,58,.12),transparent 70%),var(--navy-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+
+/* ORDER */
+.order{background:radial-gradient(60% 60% at 80% 10%,rgba(253,182,4,.12),transparent 70%),var(--navy-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
 @media(max-width:880px){.grid2{grid-template-columns:1fr}}
-.price-card{background:linear-gradient(160deg,#16335F,#0A1A33);border-radius:26px;padding:36px 32px;border:1px solid rgba(224,174,58,.35);box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.price-card{position:relative;background:linear-gradient(160deg,#16335F,#0A1A33);border-radius:24px;padding:32px 28px;border:1px solid rgba(253,182,4,.35);box-shadow:0 30px 70px rgba(0,0,0,.4);overflow:hidden}
+.price-card::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(253,182,4,.35),transparent 70%);top:-90px;right:-80px;animation:drift 8s ease-in-out infinite alternate}
 .badge{display:inline-block;background:var(--gold);color:#081629;font-weight:700;font-size:12px;padding:6px 13px;border-radius:999px;letter-spacing:.5px}
-.price{font-family:"Space Grotesk",sans-serif;font-size:76px;font-weight:700;margin-top:14px;line-height:1;color:var(--gold-2)}
+.price{font-family:"Space Grotesk",sans-serif;font-size:clamp(56px,10vw,72px);font-weight:700;margin-top:12px;line-height:1;color:var(--gold-2)}
 .price small{font-size:20px;color:#7F92B0;text-decoration:line-through;margin-left:10px;font-weight:500}
-.price-note{color:var(--muted);font-size:14px;margin-top:10px;margin-bottom:20px}
+.price-note{color:var(--muted);font-size:14px;margin-top:10px;margin-bottom:18px}
 .checklist{list-style:none}
 .checklist li{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
 .checklist li::before{content:"\2713  ";color:var(--gold);font-weight:700}
-.pay-box{margin-top:22px;background:rgba(8,22,41,.6);border:1px dashed rgba(224,174,58,.45);border-radius:14px;padding:16px;font-size:14px;color:var(--muted)}
-.form-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px}
-.form-card h3{font-size:26px;margin-bottom:4px}
-label{display:block;font-size:13px;font-weight:600;margin:16px 0 7px;color:#C7D3E6}
-input,select{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:var(--navy);color:var(--text)}
-input:focus,select:focus{outline:none;border-color:var(--gold)}
-.form-note{font-size:13px;color:var(--muted);margin-top:14px}
+.pay-box{margin-top:20px;background:rgba(8,22,41,.6);border:1px dashed rgba(253,182,4,.45);border-radius:14px;padding:14px;font-size:14px;color:var(--muted)}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.form-card h3{font-size:24px;margin-bottom:4px}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:#C7D3E6}
+input,select{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--navy);color:var(--text)}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(253,182,4,.15)}
+.form-note{font-size:13px;color:var(--muted);margin-top:12px}
 .ok{display:none;margin-top:14px;padding:14px;border-radius:12px;background:rgba(46,160,90,.15);border:1px solid rgba(46,160,90,.4);color:#9CF0B8;font-size:14px}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px;max-width:800px}
+
+/* FAQ */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px;max-width:800px;transition:border-color .3s}
 details[open]{border-color:var(--gold)}
-summary{font-weight:600;cursor:pointer}
-details p{margin-top:12px;color:var(--muted);font-size:15px}
-.final{text-align:center;padding:110px 0}
-.final p{color:var(--muted);margin:14px auto 30px;max-width:520px}
+summary{font-weight:600;cursor:pointer;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:22px;font-weight:700;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--muted);font-size:15px}
+
+/* FINAL + FOOTER */
+.final{text-align:center;padding:96px 0;background:radial-gradient(50% 80% at 50% 100%,rgba(253,182,4,.2),transparent 70%)}
+.final p{color:var(--muted);margin:12px auto 26px;max-width:520px}
 footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:28px 0;font-size:14px}
+footer img{width:56px;height:56px;border-radius:14px;margin:0 auto 10px}
 footer a{color:var(--gold-2)}
+
+/* PHONE SIZE TUNING */
+@media(max-width:600px){
+  section{padding:60px 0}
+  .wrap{padding:0 16px}
+  .brand span{font-size:14px}
+  .brand img{width:34px;height:34px}
+  nav .wrap{padding-top:8px;padding-bottom:8px}
+  .pill{min-height:40px;padding:0 14px;font-size:13px}
+  .hero-logo{width:64px;height:64px;border-radius:16px;margin-bottom:16px}
+  .cta-row{flex-direction:column;align-items:stretch}
+  .btn,.btn-ghost{width:100%}
+  .stat{flex:1 1 42%;min-width:0}
+  .styles{grid-template-columns:1fr}
+  .price-card,.form-card{padding:24px 20px}
+  .phone-wrap{min-height:400px}
+  .chip{font-size:12px;padding:8px 10px}
+}
+@media(max-width:360px){
+  h1{font-size:32px}
+  .brand span{display:none}
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.card,.step,.pills span{opacity:1!important;transform:none!important}.card.in .bar i{width:var(--w)}}
 </style>
 </head>
 <body>
 
-<nav><div class="wrap"><div class="logo">Kunthor <b>Edit Style Menu</b></div><a class="pill" href="#order">Order now</a></div></nav>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="img/logo.png" alt="Khmer Depot Ads logo"><span>Kunthor <b>Edit Style Menu</b></span></a>
+  <a class="pill" href="#order">Order now</a>
+</div></nav>
 
-<header class="hero"><div class="wrap hero-grid">
+<header class="hero" id="top"><div class="wrap hero-grid">
   <div>
-    <span class="tag">Premium look available now</span>
+    <img class="hero-logo" src="img/logo.png" alt="Khmer Depot Ads">
+    <span class="tag"><i></i> Premium look available now</span>
     <h1>Edit your vertical videos in <span class="grad">minutes</span>, not hours.</h1>
-    <p class="lead">Start with the Premium look: a calm, polished look for talking-head reels and ads. The full menu holds 123 styles and 14 ready-made looks.</p>
+    <p class="lead">123 styles in 12 categories and 14 ready-made looks for talking-head reels, captions and ad videos. Start with the Premium look.</p>
     <p class="km-sub km">ជ្រើសរើសស្ទីល ដាក់វីដេអូឆៅ ហើយទទួលបានវីដេអូកែរួចជាស្រេច</p>
-    <div class="cta-row"><a class="btn" href="#order">Get Premium</a><a class="btn-ghost" href="#styles">See all styles</a></div>
+    <div class="cta-row"><a class="btn" href="#order">Get Premium</a><a class="btn-ghost" href="#styles">See all 123 styles</a></div>
   </div>
   <div>
-    <div class="frame"><video src="img/mockup.mp4" autoplay muted loop playsinline preload="auto" width="540" height="960" aria-label="Premium style reference reel"></video><div class="cap">Premium style</div></div>
-    <p class="frame-label">Live preview of the Premium style</p>
+    <div class="phone-wrap">
+      <div class="phone"><div class="screen"><video src="img/mockup.mp4" autoplay muted loop playsinline preload="auto" aria-label="Premium style reference reel"></video></div></div>
+      <div class="chip a">Captions <span>KH + EN</span></div>
+      <div class="chip b">Vertical <span>1080x1920</span></div>
+      <div class="chip c">Ready in <span>minutes</span></div>
+    </div>
+    <p class="frame-label">Live preview of the Premium look</p>
   </div>
 </div></header>
 
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Hook</span><span>Captions</span><span>Layout</span><span>Proof</span><span>Visual beats</span><span>Animated b-roll</span><span>Signature effects</span><span>Motion + pace</span><span>Sound</span><span>Colour + finish</span><span>Ending</span><span>Ads + offer</span>
+  <span>Hook</span><span>Captions</span><span>Layout</span><span>Proof</span><span>Visual beats</span><span>Animated b-roll</span><span>Signature effects</span><span>Motion + pace</span><span>Sound</span><span>Colour + finish</span><span>Ending</span><span>Ads + offer</span>
+</div></div>
+
 <section id="styles"><div class="wrap">
-  <div class="eyebrow">The menu</div>
-  <h2>123 styles in 12 categories</h2>
-  <p class="sec-sub">Pick one style from each category to build your look. Every style has a fixed ID (for example H1 or C3), so you can mix them. Premium is available now as a ready-made full look.</p>
-  <div class="styles">
-    <div class="card" style="--c:#E0AE3A"><div class="num">H · 13 styles</div><h3>Hook</h3><p>H1 Gold keyword slam · H8 Calm fade-rise · H10 Price tag swing</p></div>
-    <div class="card" style="--c:#E0AE3A"><div class="num">C · 12 styles</div><h3>Captions</h3><p>C1 Two-line standard · C3 Glass pill · C8 Khmer only, big</p></div>
-    <div class="card" style="--c:#E0AE3A"><div class="num">L · 10 styles</div><h3>Layout</h3><p>L1 Full face · L2 Screen + face bubble · L6 Cut-out over screenshot</p></div>
-    <div class="card" style="--c:#E0AE3A"><div class="num">P · 9 styles</div><h3>Proof</h3><p>P1 Stat card · P2 Ads Manager zoom · P3 Client message</p></div>
-    <div class="card" style="--c:#E0AE3A"><div class="num">V · 13 styles</div><h3>Visual beats</h3><p>V1 Keyword pop-up · V3 Checklist ticks · V13 Paper checklist</p></div>
-    <div class="card" style="--c:#E0AE3A"><div class="num">B · 11 styles</div><h3>Animated b-roll</h3><p>B1 Phone ad mockup · B2 Funnel build · B6 Rising chart</p></div>
-    <div class="card" style="--c:#E0AE3A"><div class="num">S · 12 styles</div><h3>Signature effects</h3><p>S1 Orbit cards · S5 Gold frame flash · S12 Zoom through headline</p></div>
-    <div class="card" style="--c:#E0AE3A"><div class="num">M · 7 styles</div><h3>Motion + pace</h3><p>M1 Calm 5 to 7s · M3 Fast 2 to 3s · M4 Beat-synced cuts</p></div>
-    <div class="card" style="--c:#E0AE3A"><div class="num">A · 7 styles</div><h3>Sound</h3><p>A1 Voice only · A2 Lo-fi bed · A3 Upbeat + pops</p></div>
-    <div class="card" style="--c:#E0AE3A"><div class="num">F · 9 styles</div><h3>Colour + finish</h3><p>F1 Navy + gold · F3 Dark glass · F9 Paper cut</p></div>
-    <div class="card" style="--c:#E0AE3A"><div class="num">E · 8 styles</div><h3>Ending</h3><p>E1 Navy end card · E3 Comment keyword · E6 Loop ending</p></div>
-    <div class="card" style="--c:#E0AE3A"><div class="num">O · 12 styles</div><h3>Ads + offer</h3><p>O1 Offer card · O8 How to order · O10 Inbox button</p></div>
+  <div class="reveal"><div class="eyebrow">The menu</div><h2>123 styles, 12 categories</h2>
+  <p class="sec-sub">Choose one style from each category to build your look. Every style has a fixed ID, such as H1 or C3, so you can mix them freely.</p></div>
+  <div class="counter reveal">
+    <div class="stat"><b data-count="123">123</b><small>styles</small></div>
+    <div class="stat"><b data-count="12">12</b><small>categories</small></div>
+    <div class="stat"><b data-count="14">14</b><small>ready-made looks</small></div>
   </div>
-  <div style="margin-top:56px">
+  <div class="styles">
+    <div class="card" style="--c:#FDB604;--w:70%"><div class="num">H · Hook · 13</div><h3>Hook</h3><p>The first 1 to 2 seconds that stop the scroll.</p><div class="ex">H1 Gold keyword slam · H8 Calm fade-rise</div><div class="bar"><i></i></div></div>
+    <div class="card" style="--c:#FFD35C;--w:65%"><div class="num">C · Captions · 12</div><h3>Captions</h3><p>How your words appear on screen.</p><div class="ex">C1 Two-line standard · C3 Glass pill</div><div class="bar"><i></i></div></div>
+    <div class="card" style="--c:#7DD3FC;--w:55%"><div class="num">L · Layout · 10</div><h3>Layout</h3><p>Where you, the screen and the graphics sit.</p><div class="ex">L1 Full face · L2 Screen + face bubble</div><div class="bar"><i></i></div></div>
+    <div class="card" style="--c:#A7F3D0;--w:50%"><div class="num">P · Proof · 9</div><h3>Proof</h3><p>Show real results with your own numbers.</p><div class="ex">P1 Stat card · P2 Ads Manager zoom</div><div class="bar"><i></i></div></div>
+    <div class="card" style="--c:#F472B6;--w:72%"><div class="num">V · Visual beats · 13</div><h3>Visual beats</h3><p>Small graphics that land on key words.</p><div class="ex">V1 Keyword pop-up · V3 Checklist ticks</div><div class="bar"><i></i></div></div>
+    <div class="card" style="--c:#FB923C;--w:45%"><div class="num">B · Animated b-roll · 11</div><h3>Animated b-roll</h3><p>Motion graphics that replace missing footage.</p><div class="ex">B1 Phone ad mockup · B6 Rising chart</div><div class="bar"><i></i></div></div>
+    <div class="card" style="--c:#C4B5FD;--w:60%"><div class="num">S · Signature effects · 12</div><h3>Signature effects</h3><p>One memorable move per reel.</p><div class="ex">S1 Orbit cards · S5 Gold frame flash</div><div class="bar"><i></i></div></div>
+    <div class="card" style="--c:#60A5FA;--w:40%"><div class="num">M · Motion + pace · 7</div><h3>Motion + pace</h3><p>How often things change and how cuts feel.</p><div class="ex">M1 Calm 5 to 7s · M3 Fast 2 to 3s</div><div class="bar"><i></i></div></div>
+    <div class="card" style="--c:#34D399;--w:35%"><div class="num">A · Sound · 7</div><h3>Sound</h3><p>Music level and sound effects.</p><div class="ex">A1 Voice only · A2 Lo-fi bed</div><div class="bar"><i></i></div></div>
+    <div class="card" style="--c:#F87171;--w:68%"><div class="num">F · Colour + finish · 9</div><h3>Colour + finish</h3><p>Colours for graphics only. Your footage stays raw.</p><div class="ex">F1 Navy + gold · F3 Dark glass</div><div class="bar"><i></i></div></div>
+    <div class="card" style="--c:#93C5FD;--w:42%"><div class="num">E · Ending · 8</div><h3>Ending</h3><p>How the reel closes and what you ask for.</p><div class="ex">E1 Navy end card · E3 Comment keyword</div><div class="bar"><i></i></div></div>
+    <div class="card" style="--c:#FCA5A5;--w:58%"><div class="num">O · Ads + offer · 12</div><h3>Ads + offer</h3><p>Product, offer, price and how to order.</p><div class="ex">O1 Offer card · O10 Inbox button</div><div class="bar"><i></i></div></div>
+  </div>
+
+  <div class="looks">
     <div class="eyebrow">Ready-made looks</div>
-    <h3 style="font-size:24px;margin-bottom:12px">14 full looks, each a preset of styles</h3>
-    <div><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Real Talk</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Pop Kinetic</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Premium</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Glass</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Screen Walkthrough</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Claude Frame</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Clear Explainer</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Whiteboard</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Split Board</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Orbit Cards</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Soft Clean</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Native Notes</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Sales Ad</span><span class="badge-soon" style="margin:6px 8px 0 0;display:inline-block">Problem Solver Ad</span></div>
+    <h3 style="font-size:22px;margin-bottom:14px">14 full looks, each a preset of styles</h3>
+    <div class="pills">
+      <span class="live">Premium</span><span>Real Talk</span><span>Pop Kinetic</span><span>Glass</span><span>Screen Walkthrough</span><span>Claude Frame</span><span>Clear Explainer</span><span>Whiteboard</span><span>Split Board</span><span>Orbit Cards</span><span>Soft Clean</span><span>Native Notes</span><span>Sales Ad</span><span>Problem Solver Ad</span>
+    </div>
   </div>
 </div></section>
 
 <section style="padding-top:20px"><div class="wrap">
-  <div class="eyebrow">Process</div>
-  <h2>How to order</h2>
-  <p class="sec-sub">Three steps from order to finished files.</p>
+  <div class="reveal"><div class="eyebrow">Process</div><h2>How to order</h2><p class="sec-sub">Three steps from order to finished files.</p></div>
   <div class="steps">
     <div class="step"><div class="n">01</div><h3>Fill in the form</h3><p>Enter your name, your Gmail address and the price you choose.</p></div>
-    <div class="step"><div class="n">02</div><h3>Pay</h3><p>Pay the amount shown, then send your payment confirmation through the form.</p></div>
+    <div class="step"><div class="n">02</div><h3>Pay on CutLuy</h3><p>You are taken to a secure payment page to pay by QR.</p></div>
     <div class="step"><div class="n">03</div><h3>Get files by Gmail</h3><p>After payment is confirmed, the Premium files and setup information go to your Gmail.</p></div>
   </div>
 </div></section>
 
 <section id="order" class="order"><div class="wrap grid2">
-  <div class="price-card">
+  <div class="price-card reveal">
     <span class="badge">EARLY BIRD</span>
     <div class="price">$4.99 <small>$9.99</small></div>
     <p class="price-note">Early bird price for the first 50 buyers. Then $9.99.</p>
     <ul class="checklist">
-      <li>Premium style, ready to use</li>
+      <li>Premium look, ready to use</li>
       <li>Khmer and English caption support</li>
       <li>Setup information sent to your Gmail</li>
       <li>Future styles at launch</li>
     </ul>
-    <div class="pay-box km">ការបង់ប្រាក់ (Payment): <!-- ABA PayWay API payment button goes here --> You will be taken to CutLuy to pay securely.</div>
+    <div class="pay-box km">ការបង់ប្រាក់: you will be taken to CutLuy to pay securely.</div>
   </div>
-  <div class="form-card">
+  <div class="form-card reveal">
     <h3>Order form</h3>
     <p class="sec-sub" style="margin:4px 0 0">We send the files to your Gmail after payment.</p>
     <form id="orderForm">
       <label for="name">Full name</label>
-      <input id="name" name="name" type="text" required>
+      <input id="name" name="name" type="text" autocomplete="name" required>
       <label for="gmail">Gmail address</label>
-      <input id="gmail" name="gmail" type="email" required placeholder="you@gmail.com">
+      <input id="gmail" name="gmail" type="email" autocomplete="email" inputmode="email" required placeholder="you@gmail.com">
       <label for="plan">Price</label>
       <select id="plan" name="plan"><option>$4.99 early bird</option><option>$9.99 regular</option></select>
-      <button class="btn" type="submit" id="payBtn" style="margin-top:22px;width:100%">Continue to payment</button>
+      <button class="btn" type="submit" id="payBtn" style="margin-top:20px;width:100%">Continue to payment</button>
     </form>
     <p class="ok" id="thanks">Payment received. The files will be sent to your Gmail after we confirm the payment.</p>
     <p class="form-note">Orders are reviewed manually before the files are sent.</p>
@@ -170,35 +290,54 @@ footer a{color:var(--gold-2)}
 </div></section>
 
 <section><div class="wrap">
-  <div class="eyebrow">Questions</div>
-  <h2>Before you order</h2>
-  <div style="margin-top:36px">
-    <details><summary>Do I need editing experience?</summary><p>No. Choose a style, follow the setup information sent to your Gmail, and edit your video.</p></details>
-    <details><summary>What video format does it work with?</summary><p>The styles are built for vertical video at 1080x1920, which fits TikTok, Instagram Reels and Facebook Reels.</p></details>
-    <details><summary>Can I use it for client videos?</summary><p>Yes, for your own content and client work. Do not resell the files.</p></details>
-    <details><summary>Will the price go up?</summary><p>The early bird price of $4.99 is for the first 50 buyers. After that, the price is $9.99.</p></details>
+  <div class="reveal"><div class="eyebrow">Questions</div><h2>Before you order</h2></div>
+  <div style="margin-top:30px">
+    <details class="reveal"><summary>Do I need editing experience?</summary><p>No. Choose a style, follow the setup information sent to your Gmail, and edit your video.</p></details>
+    <details class="reveal"><summary>What video format does it work with?</summary><p>The styles are built for vertical video at 1080x1920, which fits TikTok, Instagram Reels and Facebook Reels.</p></details>
+    <details class="reveal"><summary>Can I use it for client videos?</summary><p>Yes, for your own content and client work. Do not resell the files.</p></details>
+    <details class="reveal"><summary>Will the price go up?</summary><p>The early bird price of $4.99 is for the first 50 buyers. After that, the price is $9.99.</p></details>
   </div>
 </div></section>
 
-<section class="final"><div class="wrap">
+<section class="final"><div class="wrap reveal">
   <h2>Make your next reel <span class="grad">faster</span>.</h2>
-  <p>Get the Premium style today and start editing with a look that already works.</p>
+  <p>Get the Premium look today and start editing with a look that already works.</p>
   <a class="btn" href="#order">Order now</a>
 </div></section>
 
-<footer><div class="wrap">Kunthor Edit Style Menu by Khmer Depot Ads. Contact: <a href="https://www.facebook.com/khdepotads">facebook.com/khdepotads</a></div></footer>
+<footer><div class="wrap">
+  <img src="img/logo.png" alt="Khmer Depot Ads logo">
+  Kunthor Edit Style Menu by Khmer Depot Ads. Contact: <a href="https://www.facebook.com/khdepotads">facebook.com/khdepotads</a>
+</div></footer>
 
 <script>
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal,.card,.step').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el);});
+document.querySelectorAll('.pills span').forEach((el,i)=>{el.style.transitionDelay=i*40+'ms';io.observe(el);});
+
+// Count-up numbers
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,end=+el.dataset.count,t0=performance.now(),dur=1200;
+  const step=t=>{const p=Math.min((t-t0)/dur,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);};
+  requestAnimationFrame(step);cio.unobserve(el);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+// Order form -> CutLuy checkout
 const f=document.getElementById('orderForm');
 if(new URLSearchParams(location.search).get('payment_id')){document.getElementById('thanks').style.display='block';}
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const btn=document.getElementById('payBtn'); btn.disabled=true;
   const data=Object.fromEntries(new FormData(f));
-  const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.name,email:data.gmail,plan:data.plan})});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok||!j.checkout_url){alert(j.error||'Payment could not start. Please try again.');btn.disabled=false;return;}
-  window.location.href=j.checkout_url;
+  try{
+    const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.name,email:data.gmail,plan:data.plan})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.checkout_url){alert(j.error||'Payment could not start. Please try again.');btn.disabled=false;return;}
+    window.location.href=j.checkout_url;
+  }catch(err){alert('Connection problem. Please try again.');btn.disabled=false;}
 });
 </script>
 </body>
