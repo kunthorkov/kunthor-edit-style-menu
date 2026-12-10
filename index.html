@@ -272,9 +272,9 @@ footer a{color:var(--gold-2)}
       <li>Setup information sent to your Gmail</li>
       <li>Future styles at launch</li>
     </ul>
-    <a class="btn buy-btn" href="#order-form">Buy now</a>
+    <button class="btn buy-btn" type="button" id="buyBtn">Buy now</button>
   </div>
-  <div class="form-card reveal" id="order-form">
+  <div class="form-card" id="order-form" style="display:none">
     <h3>Order form</h3>
     <p class="sec-sub" style="margin:4px 0 0">We send the files to your Gmail after payment.</p>
     <form id="orderForm">
@@ -326,6 +326,9 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{
   requestAnimationFrame(step);cio.unobserve(el);
 }),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+// Buy now: show the order form, then scroll to it
+document.getElementById('buyBtn').addEventListener('click',()=>{const fc=document.getElementById('order-form');fc.style.display='block';fc.scrollIntoView({behavior:'smooth',block:'start'});});
 
 // Order form -> CutLuy checkout
 const f=document.getElementById('orderForm');
