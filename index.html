@@ -150,23 +150,21 @@ footer a{color:var(--gold-2)}
       <li>Setup information sent to your Gmail</li>
       <li>Future styles at launch</li>
     </ul>
-    <div class="pay-box km">ការបង់ប្រាក់ (Payment): <!-- ABA PayWay API payment button goes here --> Payment details will appear here.</div>
+    <div class="pay-box km">ការបង់ប្រាក់ (Payment): <!-- ABA PayWay API payment button goes here --> You will be taken to ABA PayWay to pay securely.</div>
   </div>
   <div class="form-card">
     <h3>Order form</h3>
     <p class="sec-sub" style="margin:4px 0 0">We send the files to your Gmail after payment.</p>
-    <form id="orderForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <form id="orderForm">
       <label for="name">Full name</label>
       <input id="name" name="name" type="text" required>
       <label for="gmail">Gmail address</label>
       <input id="gmail" name="gmail" type="email" required placeholder="you@gmail.com">
       <label for="plan">Price</label>
       <select id="plan" name="plan"><option>$4.99 early bird</option><option>$9.99 regular</option></select>
-      <label for="proof">Payment confirmation (ABA transaction ID or screenshot link)</label>
-      <input id="proof" name="payment_proof" type="text" required>
-      <button class="btn" type="submit" style="margin-top:22px;width:100%">Send my order</button>
+      <button class="btn" type="submit" id="payBtn" style="margin-top:22px;width:100%">Continue to payment</button>
     </form>
-    <p class="ok" id="thanks">Thank you. Your order is received. The files will be sent to your Gmail after payment is confirmed.</p>
+    <p class="ok" id="thanks">Payment received. The files will be sent to your Gmail after we confirm the payment.</p>
     <p class="form-note">Orders are reviewed manually before the files are sent.</p>
   </div>
 </div></section>
@@ -192,12 +190,17 @@ footer a{color:var(--gold-2)}
 
 <script>
 const f=document.getElementById('orderForm');
+if(new URLSearchParams(location.search).get('paid')==='1'){document.getElementById('thanks').style.display='block';}
 f.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(f.action.includes('YOUR_FORM_ID')){alert('Order form is not connected yet. Please contact us on Facebook.');return;}
-  const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}});
-  if(r.ok){f.reset();document.getElementById('thanks').style.display='block';}
-  else alert('Something went wrong. Please try again.');
+  const btn=document.getElementById('payBtn'); btn.disabled=true;
+  const data=Object.fromEntries(new FormData(f));
+  const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.name,email:data.gmail,plan:data.plan})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.action){alert(j.error||'Payment could not start. Please try again.');btn.disabled=false;return;}
+  const pf=document.createElement('form'); pf.method='POST'; pf.action=j.action; pf.enctype='multipart/form-data'; pf.style.display='none';
+  for(const [k,v] of Object.entries(j.fields)){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;pf.appendChild(i);}
+  document.body.appendChild(pf); pf.submit();
 });
 </script>
 </body>
