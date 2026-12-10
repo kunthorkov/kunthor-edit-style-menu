@@ -1,0 +1,74 @@
+// CutLuy webhook: on a completed payment, send the buyer's name and Gmail to Telegram.
+// Env: CUTLUY_WEBHOOK_SECRET, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, CUTLUY_API_KEY (or PAYWAY_API_KEY).
+const crypto = require('crypto');
+
+function readRaw(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    req.on('data', (c) => chunks.push(Buffer.isBuffer(c) ? c : Buffer.from(c)));
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+
+function safeEqual(a, b) {
+  const x = Buffer.from(String(a)), y = Buffer.from(String(b));
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+
+function verify(header, raw, secret) {
+  const parts = Object.fromEntries(String(header || '').split(',').map((p) => p.trim().split('=')));
+  const t = parts.t, v1 = parts.v1;
+  if (!t || !v1) return false;
+  let ts = Number(t);
+  if (ts > 1e12) ts = ts / 1000; // accept milliseconds too
+  if (!ts || Math.abs(Date.now() / 1000 - ts) > 300) return false; // 5-minute window
+  const mac = crypto.createHmac('sha256', secret).update(`${t}.${raw}`);
+  const digest = mac.digest();
+  return safeEqual(digest.toString('hex'), v1) || safeEqual(digest.toString('base64'), v1);
+}
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).end();
+  const secret = process.env.CUTLUY_WEBHOOK_SECRET;
+  if (!secret) return res.status(500).end();
+
+  const raw = await readRaw(req);
+  if (!verify(req.headers['x-cutluy-signature'], raw, secret)) return res.status(401).end();
+
+  let evt = {};
+  try { evt = JSON.parse(raw); } catch (e) { return res.status(400).end(); }
+  const type = req.headers['x-cutluy-event'] || evt.type || evt.event;
+  if (type !== 'payment.completed') return res.status(200).json({ ignored: true });
+
+  let p = (evt.data && (evt.data.object || evt.data.payment || evt.data)) || evt.payment || evt;
+  let meta = p.metadata || {};
+
+  // If the event did not include the buyer details, look the payment up.
+  const apiKey = process.env.CUTLUY_API_KEY || process.env.PAYWAY_API_KEY;
+  if ((!meta.email || !meta.name) && p.id && apiKey) {
+    try {
+      const r = await fetch('https://cutluy.com/v1/payments/' + encodeURIComponent(p.id), { headers: { Authorization: 'Bearer ' + apiKey } });
+      if (r.ok) { const full = await r.json(); p = Object.assign({}, p, full); meta = full.metadata || meta; }
+    } catch (e) { /* send what we have */ }
+  }
+
+  const text = [
+    '✅ New order paid' + (p.amount ? ': $' + p.amount : ''),
+    'Name: ' + (meta.name || 'not given'),
+    'Gmail: ' + (meta.email || 'not given'),
+    'Order: ' + (p.reference_id || '-'),
+    'Payment ID: ' + (p.id || '-'),
+    '',
+    'Send the Premium files to this Gmail.',
+  ].join('\n');
+
+  const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
+  if (!token || !chat) return res.status(500).json({ error: 'telegram not configured' }); // CutLuy will retry
+  const t = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chat, text, disable_web_page_preview: true }),
+  });
+  if (!t.ok) return res.status(502).end(); // non-2xx so CutLuy retries
+  return res.status(200).json({ ok: true });
+};
