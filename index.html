@@ -150,7 +150,7 @@ footer a{color:var(--gold-2)}
       <li>Setup information sent to your Gmail</li>
       <li>Future styles at launch</li>
     </ul>
-    <div class="pay-box km">ការបង់ប្រាក់ (Payment): <!-- ABA PayWay API payment button goes here --> You will be taken to ABA PayWay to pay securely.</div>
+    <div class="pay-box km">ការបង់ប្រាក់ (Payment): <!-- ABA PayWay API payment button goes here --> You will be taken to CutLuy to pay securely.</div>
   </div>
   <div class="form-card">
     <h3>Order form</h3>
@@ -190,17 +190,15 @@ footer a{color:var(--gold-2)}
 
 <script>
 const f=document.getElementById('orderForm');
-if(new URLSearchParams(location.search).get('paid')==='1'){document.getElementById('thanks').style.display='block';}
+if(new URLSearchParams(location.search).get('payment_id')){document.getElementById('thanks').style.display='block';}
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   const btn=document.getElementById('payBtn'); btn.disabled=true;
   const data=Object.fromEntries(new FormData(f));
   const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:data.name,email:data.gmail,plan:data.plan})});
   const j=await r.json().catch(()=>({}));
-  if(!r.ok||!j.action){alert(j.error||'Payment could not start. Please try again.');btn.disabled=false;return;}
-  const pf=document.createElement('form'); pf.method='POST'; pf.action=j.action; pf.enctype='multipart/form-data'; pf.style.display='none';
-  for(const [k,v] of Object.entries(j.fields)){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;pf.appendChild(i);}
-  document.body.appendChild(pf); pf.submit();
+  if(!r.ok||!j.checkout_url){alert(j.error||'Payment could not start. Please try again.');btn.disabled=false;return;}
+  window.location.href=j.checkout_url;
 });
 </script>
 </body>
