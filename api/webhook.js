@@ -35,7 +35,21 @@ module.exports = async (req, res) => {
 
   const raw = await readRaw(req);
   console.log('[webhook] received', { event: req.headers['x-cutluy-event'] || null, hasSignature: !!req.headers['x-cutluy-signature'], bytes: raw.length });
-  if (!verify(req.headers['x-cutluy-signature'], raw, secret)) { console.log('[webhook] signature check FAILED', { sigFormat: String(req.headers['x-cutluy-signature'] || '').replace(/=[^,]+/g, '=…') }); return res.status(401).end(); }
+  if (!verify(req.headers['x-cutluy-signature'], raw, secret)) {
+    // Diagnostics only: no secret or signature values are logged.
+    const parts = Object.fromEntries(String(req.headers['x-cutluy-signature'] || '').split(',').map((x) => x.trim().split('=')));
+    let ts = Number(parts.t); const tsSec = ts > 1e12 ? ts / 1000 : ts;
+    const tryKey = (k, msg) => { const d = crypto.createHmac('sha256', k).update(msg).digest(); return d.toString('hex') === parts.v1 || d.toString('base64') === parts.v1; };
+    console.log('[webhook] signature check FAILED', {
+      ageSeconds: Math.round(Date.now() / 1000 - tsSec),
+      v1Length: (parts.v1 || '').length,
+      secretLength: secret.length, secretHasSpaces: secret !== secret.trim(),
+      matchExact: tryKey(secret, parts.t + '.' + raw),
+      matchTrimmedSecret: tryKey(secret.trim(), parts.t + '.' + raw),
+      matchBodyOnly: tryKey(secret, raw),
+    });
+    return res.status(401).end();
+  }
   console.log('[webhook] signature ok');
 
   let evt = {};
