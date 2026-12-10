@@ -71,14 +71,6 @@ module.exports = async (req, res) => {
     } catch (e) { /* send what we have */ }
   }
 
-  const text = [
-    '✅ New order paid' + (p.amount ? ': $' + p.amount : ''),
-    'Name: ' + (meta.name || 'not given'),
-    'Gmail: ' + (meta.email || 'not given'),
-    'Order: ' + (p.reference_id || '-'),
-    'Payment ID: ' + (p.id || '-'),
-    emailNote,
-  ].join('\n');
 
   // 1. Email the buyer the Telegram group link (Gmail SMTP with an App Password).
   let emailNote = 'Email: not set up';
@@ -100,6 +92,15 @@ module.exports = async (req, res) => {
       console.log('[webhook] email failed', e.message);
     }
   } else if (!meta.email) { emailNote = 'Email: buyer Gmail missing ❗'; }
+
+  const text = [
+    '✅ New order paid' + (p.amount ? ': $' + p.amount : ''),
+    'Name: ' + (meta.name || 'not given'),
+    'Gmail: ' + (meta.email || 'not given'),
+    'Order: ' + (p.reference_id || '-'),
+    'Payment ID: ' + (p.id || '-'),
+    emailNote,
+  ].join('\n');
 
   const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chat) return res.status(500).json({ error: 'telegram not configured' }); // CutLuy will retry
