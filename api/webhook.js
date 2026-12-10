@@ -1,6 +1,7 @@
 // CutLuy webhook: on a completed payment, send the buyer's name and Gmail to Telegram.
 // Env: CUTLUY_WEBHOOK_SECRET, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, CUTLUY_API_KEY (or PAYWAY_API_KEY).
 const crypto = require('crypto');
+const nodemailer = require('nodemailer');
 
 function readRaw(req) {
   return new Promise((resolve, reject) => {
@@ -76,9 +77,29 @@ module.exports = async (req, res) => {
     'Gmail: ' + (meta.email || 'not given'),
     'Order: ' + (p.reference_id || '-'),
     'Payment ID: ' + (p.id || '-'),
-    '',
-    'Send the Premium files to this Gmail.',
+    emailNote,
   ].join('\n');
+
+  // 1. Email the buyer the Telegram group link (Gmail SMTP with an App Password).
+  let emailNote = 'Email: not set up';
+  const gUser = process.env.GMAIL_USER, gPass = process.env.GMAIL_APP_PASSWORD, group = process.env.TELEGRAM_GROUP_LINK;
+  if (gUser && gPass && group && meta.email) {
+    try {
+      const mail = nodemailer.createTransport({ service: 'gmail', auth: { user: gUser, pass: String(gPass).replace(/\s+/g, '') } });
+      await mail.sendMail({
+        from: `"Khmer Depot Ads" <${gUser}>`,
+        to: meta.email,
+        subject: 'Your Kunthor Edit Style Menu order: join the Telegram group',
+        text: `Hi ${meta.name || ''},\n\nThank you for your order. Your payment was received.\n\nJoin the Telegram group to get the Premium files and setup steps:\n${group}\n\nIf you have any problem, reply to this email or message facebook.com/khdepotads.\n\nKunthor, Khmer Depot Ads`,
+        html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#0B1F3A"><h2 style="color:#1D4872">Thank you for your order!</h2><p>Hi ${String(meta.name || '').replace(/[<>&]/g, '')},</p><p>Your payment was received. Join the Telegram group to get the Premium files and setup steps:</p><p style="text-align:center;margin:28px 0"><a href="${group}" style="background:#FDB604;color:#0B1F3A;padding:14px 26px;border-radius:10px;text-decoration:none;font-weight:bold">Join the Telegram group</a></p><p style="font-size:13px;color:#555">Or open this link: ${group}</p><p>If you have any problem, reply to this email or message facebook.com/khdepotads.</p><p>Kunthor<br>Khmer Depot Ads</p></div>`,
+      });
+      emailNote = 'Email: group link sent ✅';
+      console.log('[webhook] email sent');
+    } catch (e) {
+      emailNote = 'Email: FAILED, send the link yourself ❗';
+      console.log('[webhook] email failed', e.message);
+    }
+  } else if (!meta.email) { emailNote = 'Email: buyer Gmail missing ❗'; }
 
   const token = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chat) return res.status(500).json({ error: 'telegram not configured' }); // CutLuy will retry

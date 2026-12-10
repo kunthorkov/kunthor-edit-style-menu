@@ -266,7 +266,7 @@ footer a{color:var(--gold-2)}
   <div class="steps">
     <div class="step"><div class="n">01</div><h3>Press Buy now</h3><p>Enter your name and Gmail address in the order form.</p></div>
     <div class="step"><div class="n">02</div><h3>Pay on CutLuy</h3><p>You are taken to a secure payment page to pay by QR.</p></div>
-    <div class="step"><div class="n">03</div><h3>Get files by Gmail</h3><p>After payment is confirmed, the Premium files and setup information go to your Gmail.</p></div>
+    <div class="step"><div class="n">03</div><h3>Join the group</h3><p>After you pay, we email you a link to the Telegram group with the Premium files and setup steps.</p></div>
   </div>
 </div></section>
 
@@ -278,14 +278,14 @@ footer a{color:var(--gold-2)}
     <ul class="checklist">
       <li>Premium look, ready to use</li>
       <li>Khmer and English caption support</li>
-      <li>Setup information sent to your Gmail</li>
+      <li>Telegram group link sent to your Gmail</li>
       <li>Vertical 1080x1920 for TikTok and Reels</li>
     </ul>
     <button class="btn buy-btn" type="button" id="buyBtn">Buy now</button>
   </div>
   <div class="form-card" id="order-form" style="display:none">
     <h3>Order form</h3>
-    <p class="sec-sub" style="margin:4px 0 0">We send the files to your Gmail after payment.</p>
+    <p class="sec-sub" style="margin:4px 0 0">After payment, we email the Telegram group link to your Gmail.</p>
     <form id="orderForm">
       <label for="name">Full name</label>
       <input id="name" name="name" type="text" autocomplete="name" required>
@@ -294,14 +294,14 @@ footer a{color:var(--gold-2)}
       <p class="total">Total: <b>$4.99</b></p>
       <button class="btn" type="submit" id="payBtn" style="margin-top:20px;width:100%">Continue to payment</button>
     </form>
-        <p class="form-note">Orders are reviewed manually before the files are sent.</p>
+        <p class="form-note">Use a Gmail you can check now. The link usually arrives within a minute.</p>
   </div>
 </div></section>
 
 <section><div class="wrap">
   <div class="reveal"><div class="eyebrow">Questions</div><h2>Before you order</h2></div>
   <div style="margin-top:30px">
-    <details class="reveal"><summary>Do I need editing experience?</summary><p>No. Choose a style, follow the setup information sent to your Gmail, and edit your video.</p></details>
+    <details class="reveal"><summary>Do I need editing experience?</summary><p>No. Choose a style, follow the setup steps in the Telegram group, and edit your video.</p></details>
     <details class="reveal"><summary>What video format does it work with?</summary><p>The styles are built for vertical video at 1080x1920, which fits TikTok, Instagram Reels and Facebook Reels.</p></details>
     <details class="reveal"><summary>Can I use it for client videos?</summary><p>Yes, for your own content and client work. Do not resell the files.</p></details>
     <details class="reveal"><summary>Will the price go up?</summary><p>The early bird price of $4.99 is for the first 50 buyers. After that, the price is $9.99.</p></details>
@@ -339,12 +339,17 @@ document.getElementById('buyBtn').addEventListener('click',()=>{const fc=documen
 
 // Order form -> CutLuy checkout
 const f=document.getElementById('orderForm');
-const q=new URLSearchParams(location.search),st=(q.get('status')||'').toLowerCase();
-if(q.get('payment_id')){
+const q=new URLSearchParams(location.search),pid=q.get('payment_id');
+if(pid){
   const m=document.getElementById('payMsg');
-  if(st==='completed'||st==='success'||st==='paid'){m.textContent='Thank you! Your payment went through. We will send the files to your Gmail after we confirm it.';}
-  else{m.textContent='Your payment was not completed. Please press Buy now to try again.';m.classList.add('bad');}
-  m.style.display='block';setTimeout(()=>document.getElementById('order').scrollIntoView({behavior:'smooth'}),300);
+  const show=(t,bad)=>{m.innerHTML=t;m.classList.toggle('bad',!!bad);m.style.display='block';document.getElementById('order').scrollIntoView({behavior:'smooth'});};
+  show('Checking your payment…');
+  fetch('/api/status?id='+encodeURIComponent(pid)).then(r=>r.json()).then(j=>{
+    const st=String(j.status||'').toLowerCase();
+    if(st==='completed'||st==='paid'||st==='success'){show('<b>Thank you! 🎉 Your payment was received.</b><br>We sent the Telegram group link to your Gmail. Check your Inbox, and the Spam folder if you don\'t see it in a few minutes.');}
+    else if(st==='pending'||st==='scanned'){show('Your payment is still being processed. Please wait a moment and refresh this page.');}
+    else{show('Your payment was not completed. Please press Buy now to try again.',true);}
+  }).catch(()=>show('We could not check your payment. If you paid, the Telegram group link will arrive in your Gmail.'));
 }
 f.addEventListener('submit',async e=>{
   e.preventDefault();
