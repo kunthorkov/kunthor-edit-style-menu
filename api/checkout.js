@@ -1,5 +1,6 @@
 // Vercel serverless function: creates a CutLuy payment and returns its hosted checkout URL.
 // The secret key (ck_live_...) stays on the server. Env var: CUTLUY_API_KEY.
+const { getPricing } = require('./_pricing');
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method not allowed' });
 
@@ -11,8 +12,8 @@ module.exports = async (req, res) => {
   const email = String(body.email || '').trim().slice(0, 100);
   if (!name || !email) return res.status(400).json({ error: 'name and email are required' });
 
-  // Price is fixed on the server so buyers cannot change it. Set PRICE_USD in Vercel to change it.
-  const amount = Number(process.env.PRICE_USD) || 4.99;
+  // Price is decided on the server: $4.99 for the first 50 buyers, then $9.99.
+  const amount = (await getPricing()).price;
   const reference = 'KTE' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
   try {

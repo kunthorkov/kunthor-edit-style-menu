@@ -23,6 +23,23 @@ h1,h2,h3{font-family:"Space Grotesk","Inter",sans-serif;letter-spacing:-.4px}
 a{color:inherit}
 img{max-width:100%;display:block}
 
+/* PROMO BANNER */
+.promo{display:block;text-decoration:none;background:linear-gradient(90deg,#FDB604,#FFD35C,#FDB604);background-size:200% 100%;animation:promoMove 6s linear infinite;color:#081629;text-align:center;font-weight:700;font-size:14px;padding:9px 14px;line-height:1.35}
+.promo b{background:#081629;color:#FFD35C;border-radius:999px;padding:2px 9px;margin-left:4px;white-space:nowrap}
+.promo .fire{display:inline-block;animation:flick 1.2s ease-in-out infinite}
+@keyframes promoMove{from{background-position:0 0}to{background-position:200% 0}}
+@keyframes flick{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.2) rotate(-8deg)}}
+@media(max-width:600px){.promo{font-size:13px;padding:8px 10px}.hide-m{display:none}}
+/* SPOTS PROGRESS */
+.spots{margin:4px 0 20px;background:rgba(8,22,41,.55);border:1px solid rgba(253,182,4,.3);border-radius:14px;padding:14px}
+.spots-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;margin-bottom:9px}
+.spots-top span:last-child{color:var(--gold-2)}
+.track2{height:10px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden}
+.track2 i{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--gold),#FF8A00);transition:width 1.6s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.track2 i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:sheen 2.2s ease-in-out infinite}
+@keyframes sheen{to{transform:translateX(100%)}}
+.spots small{display:block;margin-top:8px;color:var(--muted);font-size:13px}
+
 /* NAV */
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(8,22,41,.78);border-bottom:1px solid rgba(255,255,255,.06)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px}
@@ -197,6 +214,8 @@ footer a{color:var(--gold-2)}
 </head>
 <body>
 
+<a class="promo" href="#order" id="promo"><span class="fire">🔥</span> Early bird price <b id="promoPrice">$4.99</b><span class="hide-m"> for the first 50 buyers</span> · <span id="promoLeft">30 spots left</span></a>
+
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="img/logo.png" alt="Khmer Depot Ads logo"><span>Kunthor <b>Edit Style Menu</b></span></a>
   <a class="pill" href="#order">Order now</a>
@@ -272,9 +291,14 @@ footer a{color:var(--gold-2)}
 
 <section id="order" class="order"><div class="wrap"><div class="ok" id="payMsg" role="status"></div></div><div class="wrap grid2">
   <div class="price-card reveal">
-    <span class="badge">EARLY BIRD</span>
-    <div class="price">$4.99 <small>$9.99</small></div>
-    <p class="price-note">Early bird price for the first 50 buyers. Then $9.99.</p>
+    <span class="badge" id="badge">EARLY BIRD</span>
+    <div class="price" id="priceBig">$4.99 <small>$9.99</small></div>
+    <p class="price-note" id="priceNote">Early bird price for the first 50 buyers. Then $9.99.</p>
+    <div class="spots" id="spots">
+      <div class="spots-top"><span id="spotsSold">20 of 50 spots taken</span><span id="spotsLeft">30 left</span></div>
+      <div class="track2"><i id="spotsBar" style="--p:40%"></i></div>
+      <small>When all 50 spots are gone, the price goes to $9.99.</small>
+    </div>
     <ul class="checklist">
       <li>Premium look, ready to use</li>
       <li>Khmer and English caption support</li>
@@ -291,7 +315,7 @@ footer a{color:var(--gold-2)}
       <input id="name" name="name" type="text" autocomplete="name" required>
       <label for="gmail">Gmail address</label>
       <input id="gmail" name="gmail" type="email" autocomplete="email" inputmode="email" required placeholder="you@gmail.com">
-      <p class="total">Total: <b>$4.99</b></p>
+      <p class="total">Total: <b id="totalPrice">$4.99</b></p>
       <button class="btn" type="submit" id="payBtn" style="margin-top:20px;width:100%">Continue to payment</button>
     </form>
         <p class="form-note">Use a Gmail you can check now. The link usually arrives within a minute.</p>
@@ -304,7 +328,7 @@ footer a{color:var(--gold-2)}
     <details class="reveal"><summary>Do I need editing experience?</summary><p>No. Choose a style, follow the setup steps in the Telegram group, and edit your video.</p></details>
     <details class="reveal"><summary>What video format does it work with?</summary><p>The styles are built for vertical video at 1080x1920, which fits TikTok, Instagram Reels and Facebook Reels.</p></details>
     <details class="reveal"><summary>Can I use it for client videos?</summary><p>Yes, for your own content and client work. Do not resell the files.</p></details>
-    <details class="reveal"><summary>Will the price go up?</summary><p>The early bird price of $4.99 is for the first 50 buyers. After that, the price is $9.99.</p></details>
+    <details class="reveal"><summary>Will the price go up?</summary><p>Yes. The early bird price of $4.99 is only for the first 50 buyers. After that, the price is $9.99. The counter on this page shows how many spots are left.</p></details>
   </div>
 </div></section>
 
@@ -324,6 +348,31 @@ footer a{color:var(--gold-2)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.reveal,.card,.step').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';el.addEventListener('transitionend',()=>{el.style.transitionDelay='0ms'},{once:true});io.observe(el);});
 document.querySelectorAll('.pills span').forEach((el,i)=>{el.style.transitionDelay=i*40+'ms';io.observe(el);});
+
+// Early-bird stats from the server (real sales count)
+function applyStats(d){
+  const fmt=n=>'$'+Number(n).toFixed(2);
+  const bar=document.getElementById('spotsBar');
+  if(d.early){
+    document.getElementById('promoPrice').textContent=fmt(d.price);
+    document.getElementById('promoLeft').textContent=d.left===1?'only 1 spot left!':(d.left<=10?'only '+d.left+' spots left!':d.left+' spots left');
+    document.getElementById('spotsSold').textContent=d.sold+' of '+d.limit+' spots taken';
+    document.getElementById('spotsLeft').textContent=d.left+' left';
+    requestAnimationFrame(()=>{bar.style.width=Math.min(100,Math.round(d.sold/d.limit*100))+'%';});
+  }else{
+    document.getElementById('promo').innerHTML='Early bird is sold out. Price is now <b>'+fmt(d.price)+'</b>';
+    document.getElementById('badge').textContent='REGULAR PRICE';
+    document.getElementById('priceBig').textContent=fmt(d.price);
+    document.getElementById('priceNote').textContent='All 50 early bird spots are taken.';
+    document.getElementById('spots').style.display='none';
+    document.getElementById('totalPrice').textContent=fmt(d.price);
+  }
+  document.getElementById('totalPrice').textContent=fmt(d.price);
+}
+// Fill the bar on load with the default, then update from the server
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=document.getElementById('spotsBar');if(!b.style.width)b.style.width='40%';sio.disconnect();}}),{threshold:.4});
+sio.observe(document.getElementById('spots'));
+fetch('/api/stats').then(r=>r.ok?r.json():null).then(d=>{if(d&&typeof d.sold==='number')applyStats(d);}).catch(()=>{});
 
 // Count-up numbers
 const cio=new IntersectionObserver(es=>es.forEach(e=>{

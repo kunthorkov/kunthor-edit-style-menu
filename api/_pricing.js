@@ -1,0 +1,24 @@
+// Shared early-bird logic. Files starting with _ are not public routes on Vercel.
+// Sold = sales made before the website (EARLY_BIRD_SOLD_BEFORE, default 20)
+//      + completed CutLuy payments of at least $1 (test payments are ignored).
+const EARLY_LIMIT = 50, EARLY_PRICE = 4.99, REGULAR_PRICE = 9.99;
+
+async function countWebsiteSales() {
+  const key = process.env.CUTLUY_API_KEY || process.env.PAYWAY_API_KEY;
+  if (!key) return 0;
+  const r = await fetch('https://cutluy.com/v1/payments?status=completed&limit=100', { headers: { Authorization: 'Bearer ' + key } });
+  if (!r.ok) throw new Error('cutluy list ' + r.status);
+  const j = await r.json();
+  const list = Array.isArray(j) ? j : (j.data || j.payments || j.items || []);
+  return list.filter((p) => String(p.status || 'completed').toLowerCase() === 'completed' && Number(p.amount) >= 1).length;
+}
+
+async function getPricing() {
+  const before = Number(process.env.EARLY_BIRD_SOLD_BEFORE ?? 20) || 0;
+  let site = 0, ok = true;
+  try { site = await countWebsiteSales(); } catch (e) { ok = false; console.log('[pricing] count failed', e.message); }
+  const sold = before + site;
+  const early = sold < EARLY_LIMIT;
+  return { sold, limit: EARLY_LIMIT, left: Math.max(0, EARLY_LIMIT - sold), early, price: early ? EARLY_PRICE : REGULAR_PRICE, regular: REGULAR_PRICE, counted: ok };
+}
+module.exports = { getPricing };
