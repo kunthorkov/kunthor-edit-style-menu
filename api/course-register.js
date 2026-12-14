@@ -14,12 +14,14 @@ module.exports = async (req, res) => {
   if (body.website) return res.status(400).json({ ok: false, error: 'rejected' }); // spam trap
   const name = clean(body.name, 80);
   const phone = clean(body.phone, 40);
-  if (!name || phone.replace(/\D/g, '').length < 8) return res.status(400).json({ ok: false, error: 'name and phone are required' });
+  const email = clean(body.email, 100);
+  if (!name || phone.replace(/\D/g, '').length < 8 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ ok: false, error: 'name, phone and email are required' });
 
   const metadata = {
     product: 'course',
     name,
     phone,
+    email,
     telegram: clean(body.telegram, 60),
     level: LEVELS.includes(body.level) ? body.level : 'beginner',
     goal: clean(body.goal, 300),

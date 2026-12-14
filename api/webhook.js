@@ -76,16 +76,37 @@ module.exports = async (req, res) => {
   if (meta.product === 'course' || String(p.reference_id || '').startsWith('AEC')) {
     const levels = { beginner: 'Beginner', some: 'Some experience', experienced: 'Experienced' };
     const when = new Date(p.approved_at || Date.now()).toLocaleString('en-GB', { timeZone: 'Asia/Phnom_Penh' });
+    // Email the course Telegram group link (same Gmail SMTP as Premium).
+    let courseEmail = 'Email: not set up';
+    const cg = require('./course-access').cleanLink(process.env.COURSE_TELEGRAM_GROUP_LINK);
+    const gu = process.env.GMAIL_USER, gp = process.env.GMAIL_APP_PASSWORD;
+    if (gu && gp && cg && meta.email) {
+      try {
+        const mail = nodemailer.createTransport({ service: 'gmail', auth: { user: gu, pass: String(gp).replace(/\s+/g, '') } });
+        const nm = String(meta.name || '').replace(/[<>&]/g, '');
+        await mail.sendMail({
+          from: `"Khmer Depot Ads" <${gu}>`,
+          to: meta.email,
+          subject: 'AI Edit Course: your seat is reserved, join the Telegram group',
+          text: `Hi ${meta.name || ''},\n\nThank you! Your $19.5 preregistration for the AI Video Editing Course is paid and your seat is reserved.\n\nJoin the course Telegram group for the start date, lessons and updates:\n${cg}\n\nAny problem? Reply to this email or message facebook.com/khdepotads.\n\nKunthor, Khmer Depot Ads`,
+          html: `<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#0B1F3A"><h2 style="color:#1D4872">Your seat is reserved 🎉</h2><p>Hi ${nm},</p><p>Thank you! Your $19.5 preregistration for the <b>AI Video Editing Course</b> is paid.</p><p>Join the course Telegram group for the start date, lessons and updates:</p><p style="text-align:center;margin:28px 0"><a href="${cg}" style="background:#FDB604;color:#0B1F3A;padding:14px 26px;border-radius:10px;text-decoration:none;font-weight:bold">Join the course Telegram group</a></p><p style="font-size:13px;color:#555">Or open this link: ${cg}</p><p>Any problem? Reply to this email or message facebook.com/khdepotads.</p><p>Kunthor<br>Khmer Depot Ads</p></div>`,
+        });
+        courseEmail = 'Email: group link sent ✅';
+      } catch (e) { courseEmail = 'Email: FAILED, send the link yourself ❗'; console.log('[webhook] course email failed', e.message); }
+    } else if (!meta.email) { courseEmail = 'Email: buyer Gmail missing ❗'; }
+    else if (!cg) { courseEmail = 'Email: COURSE_TELEGRAM_GROUP_LINK not set ❗'; }
     const courseText = [
       '🎬 New paid preregistration: AI Video Editing Course' + (p.amount ? ' ($' + p.amount + ')' : ''),
       'Name: ' + (meta.name || 'not given'),
       'Phone: ' + (meta.phone || 'not given'),
+      'Gmail: ' + (meta.email || 'not given'),
       'Telegram: ' + (meta.telegram || '-'),
       'Level: ' + (levels[meta.level] || '-'),
       'Goal: ' + (meta.goal || '-'),
       'Order: ' + (p.reference_id || '-'),
       'Payment ID: ' + (p.id || '-'),
       'Time: ' + when,
+      courseEmail,
     ].join('\n');
     const ct = process.env.TELEGRAM_BOT_TOKEN, cc = process.env.TELEGRAM_CHAT_ID;
     if (!ct || !cc) return res.status(500).json({ error: 'telegram not configured' });

@@ -472,6 +472,7 @@ footer a{color:var(--gold-2)}
       <li>Taught in Khmer and English</li>
       <li>Hands-on with the Style Menu and Preview Studio</li>
       <li>Pay by KHQR with any Cambodian bank app</li>
+      <li>Telegram group link right after you pay</li>
     </ul>
   </div>
   <div class="form-card">
@@ -483,6 +484,8 @@ footer a{color:var(--gold-2)}
         <input id="c-name" name="name" type="text" autocomplete="name" maxlength="80" required>
         <label for="c-phone">Phone number <span class="km">· លេខទូរស័ព្ទ</span></label>
         <input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="012 345 678" required>
+        <label for="c-email">Gmail address <span class="km">· អ៊ីមែល</span></label>
+        <input id="c-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="you@gmail.com" required>
         <label for="c-tg">Telegram username (optional)</label>
         <input id="c-tg" name="telegram" type="text" maxlength="60" placeholder="@username">
         <label for="c-level">Your editing experience</label>
@@ -508,7 +511,9 @@ footer a{color:var(--gold-2)}
         <div class="crow"><button class="btn-ghost" type="button" id="cBack">Back</button><button class="btn-ghost" type="button" id="cNew" hidden>New QR</button></div>
       </div>
       <div class="cstep" id="c3" hidden tabindex="-1">
-        <div class="cdone"><b>Payment received. Your seat is reserved. 🎉</b>បង់ប្រាក់រួចរាល់! We will contact you by phone or Telegram with the start date.</div>
+        <div class="cdone"><b>Payment received. Your seat is reserved. 🎉</b>បង់ប្រាក់រួចរាល់! Join the course Telegram group for the start date and lessons. We also sent the link to your Gmail.</div>
+        <a class="btn" id="cJoin" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:14px" hidden>Join the course Telegram group</a>
+        <p class="form-note" id="cJoinNote">Getting your group link…</p>
       </div>
       <p class="cmsg" id="cMsg" role="alert"></p>
     </form>
@@ -522,7 +527,7 @@ footer a{color:var(--gold-2)}
     <details class="reveal"><summary>What video format does it work with?</summary><p>The styles are built for vertical video at 1080x1920, which fits TikTok, Instagram Reels and Facebook Reels.</p></details>
     <details class="reveal"><summary>Can I use it for client videos?</summary><p>Yes, for your own content and client work. Do not resell the files.</p></details>
     <details class="reveal"><summary>What is the difference between the Style Menu and the course?</summary><p>The Style Menu is a ready set of edit styles you use with Claude today. The AI Edit Course teaches you the whole workflow, from your first cut to finished ads, and uses the Style Menu and Preview Studio in the lessons.</p></details>
-    <details class="reveal"><summary>How do I pay for the course?</summary><p>Fill in the course form, then scan the KHQR with any Cambodian bank app, or open the payment page on your phone. The page confirms your payment automatically and we contact you with the start date.</p></details>
+    <details class="reveal"><summary>How do I pay for the course?</summary><p>Fill in the course form, then scan the KHQR with any Cambodian bank app, or open the payment page on your phone. The page confirms your payment automatically and shows the course Telegram group link. We also send the link to your Gmail.</p></details>
     <details class="reveal"><summary>Will the price go up?</summary><p>Yes. The Style Menu early bird price of $4.99 is only for the first 50 buyers, then $9.99. The counter on this page shows how many spots are left. The course is $19.5 during preregistration, then $39.</p></details>
   </div>
 </div></section>
@@ -622,12 +627,17 @@ f.addEventListener('submit',async e=>{
   function show(n){c1.hidden=n!==1;c2.hidden=n!==2;c3.hidden=n!==3;steps.forEach(function(li){li.classList.toggle('on',Number(li.dataset.s)<=n);});msg.textContent='';document.getElementById('course-order').scrollIntoView({behavior:'smooth',block:'start'});}
   function stop(){clearInterval(poll);clearInterval(tick);poll=tick=null;}
   function setStatus(t,cls){status.className='pay-status '+(cls||'');status.textContent=t;}
-  function done(){stop();try{sessionStorage.removeItem('kdpCourse');}catch(e){}show(3);c3.focus();}
+  function done(id){stop();show(3);c3.focus();
+    var join=document.getElementById('cJoin'),note=document.getElementById('cJoinNote');
+    fetch('/api/course-access?id='+encodeURIComponent(id),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
+      if(d.link&&/^https:\/\//.test(d.link)){join.href=d.link;join.hidden=false;note.textContent='Save this link. It is also in your Gmail.';try{sessionStorage.removeItem('kdpCourse');}catch(e){}}
+      else note.textContent='We will send the group link to your Gmail and Telegram shortly.';
+    }).catch(function(){note.textContent='We will send the group link to your Gmail and Telegram shortly.';});}
   function isPaid(st){st=String(st||'').toLowerCase();return st==='paid'||st==='completed'||st==='success';}
   function expired(){stop();qrBox.innerHTML='';timer.textContent='';setStatus('This QR expired. Press New QR to pay.');newQr.hidden=false;}
   function check(id){fetch('/api/status?id='+encodeURIComponent(id),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
     var st=String(d.status||'').toLowerCase();
-    if(isPaid(st)) done();
+    if(isPaid(st)) done(id);
     else if(st==='scanned') setStatus('Scanned. Confirm the payment in your bank app.','scanned');
     else if(st==='expired') expired();
     else if(st==='failed'){stop();setStatus('The payment failed. Press New QR and try again.');newQr.hidden=false;}
@@ -636,8 +646,10 @@ f.addEventListener('submit',async e=>{
     var name=form.name.value.trim(),phone=form.phone.value.trim();
     if(!name){msg.textContent='Please enter your name. សូមបញ្ចូលឈ្មោះ។';form.name.focus();return;}
     if(phone.replace(/\D/g,'').length<8){msg.textContent='Please enter a valid phone number. សូមបញ្ចូលលេខទូរស័ព្ទ។';form.phone.focus();return;}
+    var email=form.email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='Please enter your Gmail address. សូមបញ្ចូលអ៊ីមែល។';form.email.focus();return;}
     btn.disabled=true;btn.textContent='Creating your KHQR…';
-    fetch('/api/course-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,telegram:form.telegram.value,level:form.level.value,goal:form.goal.value,website:form.website.value})})
+    fetch('/api/course-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,email:email,telegram:form.telegram.value,level:form.level.value,goal:form.goal.value,website:form.website.value})})
     .then(function(r){return r.json().catch(function(){return{ok:false};});})
     .then(function(p){
       if(!p.ok){msg.textContent='Could not create the KHQR. Please try again.';return;}
@@ -656,7 +668,7 @@ f.addEventListener('submit',async e=>{
   document.getElementById('cBack').addEventListener('click',function(){stop();show(1);});
   // Back from the CutLuy payment page, or a reload during payment
   var pid=new URLSearchParams(location.search).get('payment_id'),saved=null;try{saved=sessionStorage.getItem('kdpCourse');}catch(e){}
-  if(saved&&(!pid||pid===saved)){fetch('/api/status?id='+encodeURIComponent(saved),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){if(isPaid(d.status))done();}).catch(function(){});}
+  if(saved&&(!pid||pid===saved)){fetch('/api/status?id='+encodeURIComponent(saved),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){if(isPaid(d.status))done(saved);}).catch(function(){});}
 })();
 </script>
 </body>
