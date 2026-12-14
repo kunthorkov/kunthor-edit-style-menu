@@ -598,6 +598,7 @@ if(pid&&pid!==courseSaved){
   show('Checking your payment…');
   fetch('/api/status?id='+encodeURIComponent(pid)).then(r=>r.json()).then(j=>{
     const st=String(j.status||'').toLowerCase();
+    if(j.product==='course'){m.style.display='none';if(window.kdCourseReturn)window.kdCourseReturn(pid,st);return;}
     if(st==='completed'||st==='paid'||st==='success'){show('<b>Thank you! 🎉 Your payment was received.</b><br>We sent the Telegram group link to your Gmail. Check your Inbox, and the Spam folder if you don\'t see it in a few minutes.');}
     else if(st==='pending'||st==='scanned'){show('Your payment is still being processed. Please wait a moment and refresh this page.');}
     else{show('Your payment was not completed. Please press Buy now to try again.',true);}
@@ -667,6 +668,7 @@ f.addEventListener('submit',async e=>{
   newQr.addEventListener('click',start);
   document.getElementById('cBack').addEventListener('click',function(){stop();show(1);});
   // Back from the CutLuy payment page, or a reload during payment
+  window.kdCourseReturn=function(id,st){if(isPaid(st))done(id);else{show(1);msg.textContent=(st==='pending'||st==='scanned')?'Your course payment is still processing. Refresh this page in a moment.':'Your course payment was not completed. Please try again.';}};
   var pid=new URLSearchParams(location.search).get('payment_id'),saved=null;try{saved=sessionStorage.getItem('kdpCourse');}catch(e){}
   if(saved&&(!pid||pid===saved)){fetch('/api/status?id='+encodeURIComponent(saved),{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){if(isPaid(d.status))done(saved);}).catch(function(){});}
 })();
