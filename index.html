@@ -60,6 +60,18 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px
 .brand b{color:var(--gold)}
 .pill{display:inline-flex;align-items:center;min-height:44px;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#081629;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 8px 24px rgba(253,182,4,.25);transition:transform .2s}
 .pill:hover{transform:translateY(-2px)}
+.nav-r{display:flex;align-items:center;gap:14px}
+.nav-course{color:#D5DEEE;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.nav-course:hover{color:var(--gold-2)}
+@media(max-width:480px){.nav-course{display:none}}
+.course-band{padding:0 0 84px}
+.course-card{display:grid;grid-template-columns:150px 1fr auto;gap:26px;align-items:center;background:linear-gradient(135deg,var(--blue),var(--navy-2));border:1px solid var(--line);border-radius:20px;padding:22px 26px}
+.course-card video{width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:block;background:#0E2140}
+.course-card h2{font-size:clamp(22px,3vw,30px);margin:4px 0 8px}
+.course-card p{color:var(--muted);margin:0}
+.course-card .cp{color:var(--gold);font-weight:700;font-size:20px;margin-top:10px}
+.course-card .cp s{color:var(--muted);font-weight:400;font-size:15px;margin-left:6px}
+@media(max-width:760px){.course-card{grid-template-columns:110px 1fr}.course-card video{width:110px}.course-card .btn{grid-column:1/-1}}
 
 /* HERO */
 .hero{position:relative;padding:56px 0 84px;overflow:hidden;isolation:isolate}
@@ -229,7 +241,7 @@ footer a{color:var(--gold-2)}
 
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="img/logo.png" alt="Khmer Depot Ads logo"><span>Kunthor <b>Edit Style Menu</b></span></a>
-  <a class="pill" href="#order">Order now</a>
+  <div class="nav-r"><a class="nav-course" href="/course/">AI Edit Course</a><a class="pill" href="#order">Order now</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap hero-grid">
@@ -341,6 +353,19 @@ footer a{color:var(--gold-2)}
     <details class="reveal"><summary>Can I use it for client videos?</summary><p>Yes, for your own content and client work. Do not resell the files.</p></details>
     <details class="reveal"><summary>Will the price go up?</summary><p>Yes. The early bird price of $4.99 is only for the first 50 buyers. After that, the price is $9.99. The counter on this page shows how many spots are left.</p></details>
   </div>
+</div></section>
+
+<section class="course-band"><div class="wrap">
+  <a class="course-card reveal" href="/course/" style="text-decoration:none;color:inherit">
+    <video src="/course/media/reel.mp4" poster="/course/media/reel-poster.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div>
+      <div class="eyebrow">New short course</div>
+      <h2>វគ្គខ្លីកាត់វីដេអូដោយ AI</h2>
+      <p>Learn to edit Reels and ads from zero to pro with AI tools, this style menu and the Preview Studio app. Taught in Khmer and English.</p>
+      <div class="cp">$19.5 <s>$39</s></div>
+    </div>
+    <span class="btn">Preregister</span>
+  </a>
 </div></section>
 
 <section class="final"><div class="wrap reveal">

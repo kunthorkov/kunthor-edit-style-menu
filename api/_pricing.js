@@ -1,6 +1,6 @@
 // Shared early-bird logic. Files starting with _ are not public routes on Vercel.
 // Sold = sales made before the website (EARLY_BIRD_SOLD_BEFORE, default 20)
-//      + completed CutLuy payments of at least $1 (test payments are ignored).
+//      + completed CutLuy payments of at least $1 (test payments and AI edit course payments are ignored).
 const EARLY_LIMIT = 50, EARLY_PRICE = 4.99, REGULAR_PRICE = 9.99;
 
 async function countWebsiteSales() {
@@ -16,7 +16,8 @@ async function countWebsiteSales() {
   }
   if (!j) throw new Error('cutluy list ' + lastErr);
   const list = Array.isArray(j) ? j : (j.data || j.payments || j.items || []);
-  return list.filter((p) => String(p.status || 'completed').toLowerCase() === 'completed' && Number(p.amount) >= 1).length;
+  const isCourse = (p) => String(p.reference_id || '').startsWith('AEC') || (p.metadata && p.metadata.product === 'course') || Number(p.amount) === 19.5;
+  return list.filter((p) => String(p.status || 'completed').toLowerCase() === 'completed' && Number(p.amount) >= 1 && !isCourse(p)).length;
 }
 
 async function getPricing() {

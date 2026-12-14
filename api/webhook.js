@@ -64,13 +64,39 @@ module.exports = async (req, res) => {
 
   // If the event did not include the buyer details, look the payment up.
   const apiKey = process.env.CUTLUY_API_KEY || process.env.PAYWAY_API_KEY;
-  if ((!meta.email || !meta.name) && p.id && apiKey) {
+  if ((!meta.name || (!meta.email && !meta.phone)) && p.id && apiKey) {
     try {
       const r = await fetch('https://cutluy.com/v1/payments/' + encodeURIComponent(p.id), { headers: { Authorization: 'Bearer ' + apiKey } });
       if (r.ok) { const full = await r.json(); p = Object.assign({}, p, full); meta = full.metadata || meta; }
     } catch (e) { /* send what we have */ }
   }
 
+
+  // AI Video Editing short course (/course): send the sign-up to Telegram. No Premium email.
+  if (meta.product === 'course' || String(p.reference_id || '').startsWith('AEC')) {
+    const levels = { beginner: 'Beginner', some: 'Some experience', experienced: 'Experienced' };
+    const when = new Date(p.approved_at || Date.now()).toLocaleString('en-GB', { timeZone: 'Asia/Phnom_Penh' });
+    const courseText = [
+      '🎬 New paid preregistration: AI Video Editing Course' + (p.amount ? ' ($' + p.amount + ')' : ''),
+      'Name: ' + (meta.name || 'not given'),
+      'Phone: ' + (meta.phone || 'not given'),
+      'Telegram: ' + (meta.telegram || '-'),
+      'Level: ' + (levels[meta.level] || '-'),
+      'Goal: ' + (meta.goal || '-'),
+      'Order: ' + (p.reference_id || '-'),
+      'Payment ID: ' + (p.id || '-'),
+      'Time: ' + when,
+    ].join('\n');
+    const ct = process.env.TELEGRAM_BOT_TOKEN, cc = process.env.TELEGRAM_CHAT_ID;
+    if (!ct || !cc) return res.status(500).json({ error: 'telegram not configured' });
+    const tr = await fetch(`https://api.telegram.org/bot${ct}/sendMessage`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: cc, text: courseText, disable_web_page_preview: true }),
+    });
+    if (!tr.ok) { console.log('[webhook] course telegram failed', tr.status, await tr.text()); return res.status(502).end(); }
+    console.log('[webhook] course telegram sent');
+    return res.status(200).json({ ok: true, product: 'course' });
+  }
 
   // 1. Email the buyer the Telegram group link (Gmail SMTP with an App Password).
   let emailNote = 'Email: not set up';
